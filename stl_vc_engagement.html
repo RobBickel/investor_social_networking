@@ -1,0 +1,178 @@
+<title>STL Investor Engagement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column. Summary line, keyword cloud colored by theme, then one card per investor, then method notes. */
+:root {
+  --bg: #f3f5f8; --panel: #ffffff; --fg: #1a1f29; --muted: #5b6474; --line: #dde1e8; --accent: #4338ca;
+  --th-eco: #4338ca; --th-vc: #0f766e; --th-health: #be185d; --th-ag: #4d7c0f; --th-fin: #b45309; --th-tech: #334155;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --panel: #161a22; --fg: #e5e8ee; --muted: #97a0b0; --line: #283040; --accent: #a5b4fc;
+  --th-eco: #a5b4fc; --th-vc: #5eead4; --th-health: #f9a8d4; --th-ag: #bef264; --th-fin: #fcd34d; --th-tech: #cbd5e1; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --panel: #161a22; --fg: #e5e8ee; --muted: #97a0b0; --line: #283040; --accent: #a5b4fc;
+  --th-eco: #a5b4fc; --th-vc: #5eead4; --th-health: #f9a8d4; --th-ag: #bef264; --th-fin: #fcd34d; --th-tech: #cbd5e1; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 980px; margin: 0 auto; padding-block: 28px 48px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 19px; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 68ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.cloud { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; line-height: 1.15; padding: 8px 0; }
+.cloud span { font-family: var(--font-display); font-weight: 600; color: var(--c); cursor: default; }
+.cloud span:hover { text-decoration: underline; }
+.t-eco { --c: var(--th-eco); } .t-vc { --c: var(--th-vc); } .t-health { --c: var(--th-health); } .t-ag { --c: var(--th-ag); } .t-fin { --c: var(--th-fin); } .t-tech { --c: var(--th-tech); }
+.note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card h3 { font-family: var(--font-display); font-size: 16px; margin: 0; }
+.role { font-size: 12.5px; color: var(--muted); margin: -4px 0 0; }
+.cov { font: 11.5px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+.read { font-size: 13.5px; margin: 0; }
+.lbl { font: 600 11px var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.tbl { overflow-x: auto; }
+ul.plain { margin: 0; padding-left: 18px; }
+ul.plain li { margin: 4px 0; max-width: 75ch; }
+</style>
+
+<main>
+  <header>
+    <h1>STL Investor Engagement</h1>
+    <p class="lede">What eight St. Louis fund decision makers liked and commented on over the last 12 months on LinkedIn: 632 reactions and 130 comments, read from their public activity pages on Nov 30, 2026.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="cloud-h">
+    <h2 id="cloud-h">Keyword cloud</h2>
+    <ul class="legend">
+      <li class="t-eco"><span class="dot"></span>St. Louis ecosystem</li>
+      <li class="t-vc"><span class="dot"></span>Early-stage investing</li>
+      <li class="t-health"><span class="dot"></span>Health and medtech</li>
+      <li class="t-ag"><span class="dot"></span>Agtech and food</li>
+      <li class="t-fin"><span class="dot"></span>Fintech</li>
+      <li class="t-tech"><span class="dot"></span>Tech and building</li>
+    </ul>
+    <div class="cloud" id="cloud" role="img" aria-label="Keyword cloud of terms in posts these investors engaged with"></div>
+    <p class="note">Size reflects how many posts mentioned the word, counting each post once. Names of the eight investors and filler words are removed. "IDEATE"/"SteroScope" terms come almost entirely from Brian Kinman's activity on one Arch Angels portfolio company.</p>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <h2 id="who-h">By investor</h2>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="ind-h">
+    <h2 id="ind-h">LinkedIn industry</h2>
+    <p class="read">LinkedIn no longer shows a personal Industry field on profiles, so this uses the industry each person's current firm lists on its company page.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Firm</th><th>LinkedIn industry</th><th>People in this sample</th></tr></thead>
+      <tbody>
+        <tr><td>Cultivation Capital</td><td>Venture Capital and Private Equity Principals</td><td>Brian Matthews, Kyle Welborn, Cliff Holekamp, Elise Miller Hoffman</td></tr>
+        <tr><td>SixThirty Ventures</td><td>Venture Capital and Private Equity Principals</td><td>Joel Brightfield</td></tr>
+        <tr><td>St. Louis Arch Angels</td><td>Venture Capital and Private Equity Principals</td><td>Brian Kinman</td></tr>
+        <tr><td>Lewis &amp; Clark AgriFood</td><td>Venture Capital and Private Equity Principals (per its company listing in search)</td><td>David Taiclet</td></tr>
+        <tr><td>Redbud VC</td><td>Not captured</td><td>Brett Calhoun</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="m-h">
+    <h2 id="m-h">How this was gathered</h2>
+    <ul class="plain">
+      <li>Read in your logged-in Chrome session from each person's Activity pages (Reactions and Comments), about 8 scrolls each, at a slow pace. Only keyword counts and organization names were kept; the raw text was cleared from the browser afterward.</li>
+      <li>Coverage varies. Heavy likers only reach back a few weeks in 8 scrolls: Brian Matthews about 1 month, Cliff Holekamp about 1 month, Brett Calhoun about 2 weeks. Others cover most of the year. Each card shows its window.</li>
+      <li>Kyle Welborn has no public comments. Joel Brightfield had none in the last year.</li>
+      <li>Two-letter words were dropped, so "AI" is undercounted even though it appears often in these posts.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const WORDS = [
+  ["innovation",153,"eco"],["university",126,"eco"],["founders",106,"vc"],["capital",105,"vc"],["building",99,"tech"],["build",107,"tech"],
+  ["entrepreneurship",92,"eco"],["washington",92,"eco"],["companies",89,"vc"],["tech",89,"tech"],["investing",83,"vc"],["early stage",82,"vc"],
+  ["business",82,"vc"],["opportunity",75,"vc"],["technology",70,"tech"],["hall of fame",62,"eco"],["venture",65,"vc"],["startups",65,"vc"],
+  ["healthcare",63,"health"],["washu",60,"eco"],["community",58,"eco"],["investor",56,"vc"],["growth",52,"vc"],["risk",53,"vc"],
+  ["ecosystem",48,"eco"],["health",48,"health"],["leaders",43,"eco"],["steroscope",45,"health"],["reprocessing",42,"health"],["portfolio",41,"vc"],
+  ["skandalaris",39,"eco"],["data",38,"tech"],["medical",38,"health"],["endoscope",37,"health"],["entrepreneurs",37,"eco"],["platform",36,"tech"],
+  ["impact",36,"eco"],["industry",35,"tech"],["fund",32,"vc"],["research",32,"health"],["patient",32,"health"],["partnership",31,"vc"],
+  ["customers",31,"tech"],["sterilization",30,"health"],["food",30,"ag"],["agriculture",15,"ag"],["farmers",12,"ag"],["crop",8,"ag"],
+  ["t-rex",9,"eco"],["agrifood",7,"ag"],["phytalix",11,"ag"],["water",8,"ag"],["fintech",14,"fin"],["financial",16,"fin"],
+  ["redbud",76,"vc"],["sixthirty",24,"fin"],["summit",15,"fin"],["roots",30,"vc"]
+];
+const max = Math.max(...WORDS.map(w => w[1])), min = Math.min(...WORDS.map(w => w[1]));
+const cloud = document.getElementById("cloud");
+WORDS.slice().sort(() => Math.random() - 0.5).forEach(([w, n, t]) => {
+  const s = document.createElement("span");
+  s.className = "t-" + t;
+  const k = Math.sqrt((n - min) / (max - min));
+  s.style.fontSize = (13 + k * 34).toFixed(1) + "px";
+  s.textContent = w;
+  s.title = `${w}: ${n} posts`;
+  cloud.appendChild(s);
+});
+
+const PEOPLE = [
+  { name: "Brian Matthews", role: "Cofounder & GP, Cultivation Capital", cov: "79 reactions (~1 mo) · 16 comments (7 mo)",
+    themes: ["Cultivation portfolio", "T-REX", "geospatial & space", "insurtech", "St. Louis civic"],
+    orgs: ["Cultivation Capital", "T-REX", "FinOpsly", "SATIM", "Hydrosat", "Matic", "FinQore"],
+    read: "Mostly amplifies Cultivation portfolio news and T-REX. Liked Summersalt's closure letter and Cultivation's posts on TruAgents and Matic, both insurance tech." },
+  { name: "Kyle Welborn", role: "GP, Cultivation Capital", cov: "68 reactions (12 mo) · no comments",
+    themes: ["agriculture", "farmers", "crop & water", "food"],
+    orgs: ["Cultivation Capital", "Hydrosat", "Ascribe Bio", "Holganix", "Plastomics"],
+    read: "Almost entirely agtech. Engages with his AgTech Fund IV and Yield Lab companies (Ascribe Bio's Phytalix, Holganix, Plastomics, Hydrosat)." },
+  { name: "Cliff Holekamp", role: "Cofounder, MD & GP, Cultivation Capital", cov: "100 reactions (~1 mo) · 20 comments (12 mo)",
+    themes: ["WashU entrepreneurship", "Hall of Fame", "Greenville NextGEN"],
+    orgs: ["Cultivation Capital", "WashU Skandalaris Center", "NextGEN"],
+    read: "Dominated by his induction into WashU's inaugural Innovation & Entrepreneurship Hall of Fame. Also active in Greenville, SC, where he's based." },
+  { name: "Brett Calhoun", role: "GP, Redbud VC", cov: "96 reactions (~2 wks) · 60 comments (5 mo)",
+    themes: ["pre-seed investing", "founders", "Midwest roots", "building"],
+    orgs: ["Redbud VC", "Roots"],
+    read: "The most active of the eight. Much of it is replying on threads under his own posts about early-stage investing and founders outside the coasts." },
+  { name: "David Taiclet", role: "GP & MD, Lewis & Clark AgriFood", cov: "27 reactions (6 mo) · 16 comments (12 mo)",
+    themes: ["agrifood", "executive appointments", "growth"],
+    orgs: ["Lewis & Clark Partners"],
+    read: "Light activity, mostly congratulating executives on new roles and Lewis & Clark AgriFood news." },
+  { name: "Brian Kinman", role: "Chairman & CEO, St. Louis Arch Angels", cov: "68 reactions (12 mo) · 7 comments (12 mo)",
+    themes: ["medtech", "endoscope sterilization", "patient safety"],
+    orgs: ["IDEATE Medical"],
+    read: "51 of his interactions are with IDEATE Medical, an Arch Angels portfolio company, about its SteroScope endoscope sterilizer. Strong signal of where his attention is." },
+  { name: "Joel Brightfield", role: "Principal, SixThirty", cov: "98 reactions (~6 mo) · 0 comments this year",
+    themes: ["fintech", "financial services", "health", "SixThirty summit"],
+    orgs: ["SixThirty Ventures"],
+    read: "Follows SixThirty and its fintech and insurtech portfolio closely. The best match in this sample for an insurance analytics product." },
+  { name: "Elise Miller Hoffman", role: "GP, Cultivation Capital · COO, ImageMover", cov: "96 reactions (~7 mo) · 11 comments (12 mo)",
+    themes: ["WashU & Olin", "healthcare", "venture", "civic leadership"],
+    orgs: ["Cultivation Capital", "WashU Olin"],
+    read: "Healthcare and WashU/Olin business-school community, plus Cultivation news. Ties to Maxine Clark's circle (Prosper)." }
+];
+const cards = document.getElementById("cards");
+PEOPLE.forEach(p => {
+  const c = document.createElement("article"); c.className = "card";
+  const h = document.createElement("h3"); h.textContent = p.name;
+  const r = document.createElement("p"); r.className = "role"; r.textContent = p.role;
+  const cv = document.createElement("div"); cv.className = "cov"; cv.textContent = p.cov;
+  const l1 = document.createElement("div"); l1.className = "lbl"; l1.textContent = "Themes";
+  const ch = document.createElement("div"); ch.className = "chips";
+  p.themes.forEach(t => { const s = document.createElement("span"); s.className = "chip"; s.textContent = t; ch.appendChild(s); });
+  const l2 = document.createElement("div"); l2.className = "lbl"; l2.textContent = "Engages most with";
+  const o = document.createElement("p"); o.className = "read"; o.textContent = p.orgs.join(" · ");
+  const rd = document.createElement("p"); rd.className = "read"; rd.textContent = p.read;
+  c.append(h, r, cv, l1, ch, l2, o, rd);
+  cards.appendChild(c);
+});
+</script>
